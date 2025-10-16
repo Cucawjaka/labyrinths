@@ -1,1 +1,1 @@
-docker run -u root -v ./tests:/tests:rw -i app --help
+docker run -u root -v ./tests:/tests:rw -i t-bank:labyrinth --help

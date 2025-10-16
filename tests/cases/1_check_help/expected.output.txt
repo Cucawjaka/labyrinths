@@ -1,7 +1,23 @@
-Usage: maze-app [-hV] [COMMAND]
-Maze generator and solver CLI application.
-  -h, --help      Show this help message and exit.
-  -V, --version   Print version information and exit.
-Commands:
-  generate  Generate a maze with specified algorithm and dimensions.
-  solve     Solve a maze with specified algorithm and points.
+usage: main.py [-h] [-A ALGORITHM] [-W WIDTH] [-H HEIGHT] [-F FILE] [-S START]
+               [-E END] [-O OUTPUT]
+               {generate,solve}
+
+Обработка аргументов.
+
+positional arguments:
+  {generate,solve}      Тип решаемой задачи
+
+options:
+  -h, --help            show this help message and exit
+  -A ALGORITHM, --algorithm ALGORITHM
+                        Второе слово
+  -W WIDTH, --width WIDTH
+                        Ширина лабиринта
+  -H HEIGHT, --height HEIGHT
+                        Длина лабиринта
+  -F FILE, --file FILE  Файл с описанием лабиринта
+  -S START, --start START
+                        Начальная точка маршрута
+  -E END, --end END     Конечная точка маршрута
+  -O OUTPUT, --output OUTPUT
+                        Путь для сохранения лабиринта
