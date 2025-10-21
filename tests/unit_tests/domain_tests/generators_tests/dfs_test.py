@@ -1,0 +1,12 @@
+from domain.generators.dfs import DFSGenerator
+from domain.maze import Maze
+from domain.point import Point
+
+
+def test_generate(dfs: DFSGenerator, mock_maze) -> None:
+    returned_maze: Maze = dfs.generate()
+
+    assert returned_maze is mock_maze
+    assert mock_maze.set_cell.call_count > 0
+    mock_maze.set_walls.assert_called_once()
+    mock_maze.get_neighbors.assert_any_call(Point(0, 0), 2)
