@@ -1,0 +1,52 @@
+import pytest
+from domain.cell_type import CellType
+from domain.maze import Maze
+from domain.path import Path
+from domain.point import Point
+
+
+def test_validate_point(maze: Maze, point: Point) -> None:
+    assert maze.validate_point(point)
+
+
+@pytest.mark.parametrize(
+        "point",
+        [Point(-1,-1), Point(3,3)]
+)
+def test_validate_point_negative(maze: Maze, point: Point) -> None:
+    assert not maze.validate_point(point)
+    
+
+def test_set_cell(maze: Maze, point: Point) -> None:
+    maze.set_cell(CellType.EMPTY, point)
+
+    assert maze._maze[1][1] == CellType.EMPTY
+
+def test_get_neighbors(maze: Maze, point: Point) -> None:
+    neighbors: list[Point] = maze.get_neighbors(point)
+
+    assert len(neighbors) == 2
+
+def test_set_walls(maze: Maze) -> None:
+    maze.set_walls()
+
+    assert len(maze._maze) == 4
+    assert len(maze._maze[0]) == 4
+
+def test_is_cell_wall(maze: Maze, point: Point) -> None:
+    assert maze.is_cell_wall(point)
+
+def test_get_random_point(maze: Maze) -> None:
+    random_point: Point = maze.get_random_point()
+
+    assert 0 <= random_point.x < len(maze._maze)
+    assert 0 <= random_point.y < len(maze._maze[0])
+
+def test_accept_path(maze: Maze) -> None:
+    path: Path = Path([Point(0,1), Point(1,1)], Point(0,0), Point(1,0))
+
+    maze.accept_path(path)
+
+    assert maze._maze[1][0] == CellType.END
+    assert maze._maze[0][0] == CellType.START
+    assert maze._maze[0][1] == CellType.IN_PATH
