@@ -1,1 +1,1 @@
-docker run -u root -v ./tests:/tests:rw -i app --help
+docker run --rm -u root -v ./tests:/tests:rw -i app --help
