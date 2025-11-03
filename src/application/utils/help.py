@@ -18,10 +18,12 @@ class HelpAction(argparse.Action):
     @staticmethod
     def print_help() -> None:
         """Печатает сообщение с документацией."""
-        print("""Usage: maze-app [-hV] [COMMAND]
+        print(
+            """Usage: maze-app [-hV] [COMMAND]
 Maze generator and solver CLI application.
   -h, --help      Show this help message and exit.
   -V, --version   Print version information and exit.
 Commands:
   generate  Generate a maze with specified algorithm and dimensions.
-  solve     Solve a maze with specified algorithm and points.""")
+  solve     Solve a maze with specified algorithm and points."""
+        )
