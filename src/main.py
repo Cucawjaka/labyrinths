@@ -45,6 +45,14 @@ def main() -> None:
     )
 
     parser.add_argument("--help", action=HelpAction, nargs=0)
+    parser.add_argument(
+        "-g",
+        "--graphics",
+        default="simple",
+        const="unicode",
+        help="Включение графики",
+        action="store_const",
+    )
 
     args = parser.parse_args()
 
