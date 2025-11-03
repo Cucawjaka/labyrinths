@@ -1,9 +1,16 @@
+from typing import TYPE_CHECKING
+
+from pytest_mock import MockType
+
 from domain.generators.prim import PrimGenerator
-from domain.maze import Maze
 from domain.point import Point
 
+if TYPE_CHECKING:
+    from domain.maze import Maze
 
-def test_generate(prim: PrimGenerator, mock_maze) -> None:
+
+def test_generate(prim: PrimGenerator, mock_maze: MockType) -> None:
+    """Тест проверяет вызов необходимых функций в процессе генерации."""
     returned_maze: Maze = prim.generate()
 
     assert returned_maze is mock_maze

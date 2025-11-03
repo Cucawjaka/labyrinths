@@ -6,10 +6,11 @@ from domain.point import Point
 
 @pytest.fixture
 def point() -> Point:
+    """Фикстура возвращает экземпляр класса точки."""
     return Point(1, 1)
 
 
 @pytest.fixture
 def maze() -> Maze:
-    return Maze(2,2)
-
+    """Фикстура возвращает лабиринт размером 2x2."""
+    return Maze(2, 2)

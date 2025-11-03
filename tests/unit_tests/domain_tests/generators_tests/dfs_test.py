@@ -1,9 +1,16 @@
+from typing import TYPE_CHECKING
+
+from pytest_mock import MockType
+
 from domain.generators.dfs import DFSGenerator
-from domain.maze import Maze
 from domain.point import Point
 
+if TYPE_CHECKING:
+    from domain.maze import Maze
 
-def test_generate(dfs: DFSGenerator, mock_maze) -> None:
+
+def test_generate(dfs: DFSGenerator, mock_maze: MockType) -> None:
+    """Тест проверяет вызов необходимых функций в процессе генерации."""
     returned_maze: Maze = dfs.generate()
 
     assert returned_maze is mock_maze
