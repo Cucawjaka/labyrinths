@@ -14,5 +14,5 @@ class FileDoesntExistError(InfrastructureError):
 class RepositoryError(InfrastructureError):
     """Ошибка чтения из файла."""
 
-    def __init__(self, msg: str = "Файл пустой.") -> None:
+    def __init__(self, msg: str = "File is empty.") -> None:
         super().__init__(msg)

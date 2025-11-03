@@ -17,4 +17,4 @@ class CommandFactory(BaseFactory):
             "solve": SolveCommand,
         }
 
-        self._error_msg: str = "Неизвестная команда"
+        self._error_msg: str = "Unknown team"

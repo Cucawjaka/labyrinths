@@ -10,7 +10,7 @@ class DomainError(BaseException):
 class PointError(DomainError):
     """Ошибка, связанная с координатами точки."""
 
-    def __init__(self, msg: str = "Неверные координаты точки") -> None:
+    def __init__(self, msg: str = "Incorrect point coordinates") -> None:
         super().__init__(msg)
 
 
@@ -21,5 +21,5 @@ class InvalidPointFormatError(DomainError):
 class SolverError(DomainError):
     """Ошибка решения лабиринта."""
 
-    def __init__(self, msg: str = "Не заданы конечная и начальная точки") -> None:
+    def __init__(self, msg: str = "The end and start points are not specified") -> None:
         super().__init__(msg)

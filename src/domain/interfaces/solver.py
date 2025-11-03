@@ -46,7 +46,7 @@ class ISolver(ABC):
         current_point: Point | None = self._end
         while current_point != self._start:
             if not current_point:
-                msg: str = "Невозможно построить путь в лабиринте."
+                msg: str = "It is impossible to build a path in a labyrinth"
                 raise SolverError(msg)
 
             path.append(current_point)
