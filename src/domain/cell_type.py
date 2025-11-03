@@ -1,11 +1,15 @@
-from enum import StrEnum
+from enum import StrEnum, auto
 
 
 class CellType(StrEnum):
     """Класс для перечесления типов ячеек лабирианта."""
 
-    EMPTY = " "
-    WALL = "#"
-    IN_PATH = "."
-    START = "O"
-    END = "X"
+    EMPTY = auto()
+    WALL = auto()
+    IN_PATH = auto()
+    START = auto()
+    END = auto()
+    SWAMP = auto()
+    SAND = auto()
+    COIN = auto()
+    ACCELERATION = auto()
