@@ -1,0 +1,1 @@
+docker run --rm -u root -v ./tests:/tests:rw -i t-bank:labyrinth generate -a dfs -h 1 -w 1 -o /tests/tmp/3_check_maze_generation.txt -g

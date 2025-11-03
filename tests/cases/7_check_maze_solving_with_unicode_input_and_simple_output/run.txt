@@ -1,0 +1,1 @@
+docker run --rm -u root -v ./tests:/tests:rw -i t-bank:labyrinth solve --algorithm=astar --file=/tests/cases/7_check_maze_solving_with_unicode_input_and_simple_output/maze.txt --start=1,1 --end=9,9 --output=/tests/tmp/7_check_maze_solving_with_unicode_input_and_simple_output.txt
