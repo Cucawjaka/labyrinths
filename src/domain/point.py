@@ -40,3 +40,11 @@ class Point:
             raise InvalidPointFormatError(msg) from None
 
         return cls(x, y)
+
+    def __hash__(self) -> int:
+        return hash((self.x, self.y))
+
+    def __eq__(self, value: object) -> bool:
+        if not isinstance(value, Point):
+            return False
+        return self.x == value.x and self.y == value.y
