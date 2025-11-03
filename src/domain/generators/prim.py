@@ -39,6 +39,7 @@ class PrimGenerator(IGenerator):
                 if neighbor not in visited
             )
 
+        self._set_surfaces(start_point)
         self._maze.set_walls()
 
         return self._maze

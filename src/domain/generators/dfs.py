@@ -37,6 +37,7 @@ class DFSGenerator(IGenerator):
             else:
                 stack.pop()
 
+        self._set_surfaces(start_point)
         self._maze.set_walls()
 
         return self._maze
