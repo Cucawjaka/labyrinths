@@ -39,19 +39,27 @@ class Maze:
 
     def set_walls(self) -> None:
         """Функция устанавливает дополнительный уровень стен вокруг лабиринта."""
-        self._maze.insert(0, [CellType.WALL] * self._width)
-        self._maze.append([CellType.WALL] * self._width)
+        if not self._is_raw_out_wall(0):
+            self._maze.insert(0, [CellType.WALL] * self._width)
+            self._height += 1
+        if not self._is_raw_out_wall(self._height - 1):
+            self._maze.append([CellType.WALL] * self._width)
+            self._height += 1
 
-        for row in self._maze:
-            row.insert(0, CellType.WALL)
-            row.append(CellType.WALL)
+        if not self._is_col_out_wall(0):
+            for row in self._maze:
+                row.insert(0, CellType.WALL)
+            self._width += 1
+        if not self._is_col_out_wall(self._width - 1):
+            for row in self._maze:
+                row.append(CellType.WALL)
+            self._width += 1
 
-    def __str__(self) -> str:
-        result: str = ""
-        for row in self._maze:
-            result += "".join(cell.value for cell in row) + "\n"
+    def _is_raw_out_wall(self, x: int) -> bool:
+        return all(cell == CellType.WALL for cell in self._maze[x])
 
-        return result
+    def _is_col_out_wall(self, y: int) -> bool:
+        return all(row[y] == CellType.WALL for row in self._maze)
 
     def is_cell_wall(self, point: Point) -> bool:
         """Функция проверяет, является ли ячейка стеной."""
@@ -70,3 +78,30 @@ class Maze:
             self._maze[point.x][point.y] = CellType.IN_PATH
         self._maze[path.start.x][path.start.y] = CellType.START
         self._maze[path.end.x][path.end.y] = CellType.END
+
+    @property
+    def matrix(self) -> list[list[CellType]]:
+        """Возвращает матрицу лабиринта."""
+        return self._maze
+
+    def get_set_of_potential_empty_points(self, start: Point) -> set[Point]:
+        """Функция возвращает множество всех точек лабиринта."""
+        return {
+            Point(x, y)
+            for x in range(self._height)
+            for y in range(self._width)
+            if x % 2 == start.x % 2 and y % 2 == start.y % 2
+        }
+
+    def get_set_of_potential_surfaces(self, start: Point) -> set[Point]:
+        """Функция возвращает список пустых точек лабиринта."""
+        return {
+            Point(x, y)
+            for x in range(self._height)
+            for y in range(self._width)
+            if self._maze[x][y] == CellType.EMPTY and (x, y) != (start.x, start.y)
+        }
+
+    def get_area(self) -> int:
+        """Возвращает площадь лабиринта."""
+        return self._height * self._width
